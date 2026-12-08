@@ -36,9 +36,11 @@ jobs:
           path: artifact/
       - name: create release
         run: >
-          gh release create --draft --repo ${{ github.repository }}
-          ${{ github.ref_name }} artifact/*
+          gh release create --draft --repo "$RELEASE_REPOSITORY"
+          "$RELEASE_TAG" artifact/*
         env:
+          RELEASE_REPOSITORY: ${{ github.repository }}
+          RELEASE_TAG: ${{ github.ref_name }}
           GH_TOKEN: ${{ github.token }}
   publish-pypi:
     needs: [build]
